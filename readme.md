@@ -110,6 +110,6 @@ ngrok http 5678
 
 <div align="center">
   <a href="https://github.com/Makima32">
-    <img src="./Gestion_ticket/Omar.png" alt="Omar" width="400" />
+    <img src="./Omar.png" alt="Omar" width="400" />
   </a>
 </div>
