@@ -28,11 +28,11 @@ function Home_component() {
       console.log("Status del servidor:", respuesta.status);
 
       const textoRecibido = await respuesta.text();
-      console.log("Cuerpo bruto recibido de n8n:", textoRecibido);
+      console.log("Eecibido de n8n:", textoRecibido);
 
       if (respuesta.ok) {
         if (!textoRecibido) {
-          alert("n8n no devolvió nada. ¡Revisa el nodo 'Respond to Webhook'!");
+          alert("n8n no devolvio nada");
           return;
         }
 
@@ -41,7 +41,7 @@ function Home_component() {
           alert(`Servidor dice: ${resultado.respuesta || "Ok, pero sin mensaje"}`);
         } catch (err) {
           console.error("No es un JSON:", textoRecibido);
-          alert("n8n respondió algo que no es JSON (mira la consola)");
+          alert("n8n respondió algo que no es JSON ");
         }
       } else {
         alert(`Error del servidor: ${respuesta.status}`);
@@ -91,7 +91,7 @@ function Home_component() {
 
 
         </div>
-        <button type="submit">Enviar a API</button>
+        <button type="submit">Enviar</button>
       </form>
     </div>
   );

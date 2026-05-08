@@ -1,2 +1,2 @@
-export const SERVER = "http://localhost:5678/webhook-test/81308526-03fe-4262-9b61-153e68964c1e"
+export const SERVER = "http://localhost:5678/webhook-test/1c1051d0-1faf-44e8-9c33-d98c568e41c9";
 

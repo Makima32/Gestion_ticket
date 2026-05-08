@@ -14,7 +14,6 @@ services:
       - NODE_ENV=production
       - WEBHOOK_URL=http://localhost:5678/
       - GENERIC_TIMEZONE=Europe/Madrid
-      
     volumes:
       - n8n_data:/home/node/.n8n
     depends_on:
@@ -34,5 +33,21 @@ services:
     volumes:
       - ./init:/docker-entrypoint-initdb.d
 
+  glpi:
+    image: "glpi/glpi:latest"
+    restart: "unless-stopped"
+    depends_on:
+      - db
+    ports:
+      - "80:80"
+    environment:
+      - GLPI_DB_HOST=db
+      - GLPI_DB_USER=user_practicas
+      - GLPI_DB_PASSWORD=${GLPI_DB_PASSWORD:-${MYSQL_PASSWORD:?Configure MYSQL_PASSWORD}}
+      - GLPI_DB_NAME=practicas
+    volumes:
+      - glpi_data:/var/glpi
+
 volumes:
   n8n_data:
+  glpi_data:
