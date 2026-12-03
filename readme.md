@@ -52,9 +52,21 @@ Sigue estos pasos secuenciales para desplegar y replicar el entorno completo en 
 Descarga el código fuente y levanta el contenedor de n8n utilizando Docker Compose:
 
 ```bash
-git clone https://github.com/tu-usuario/tu-repositorio.git](https://github.com/Makima32/Gestion_ticket)
+git clone https://github.com/Makima32/Gestion_ticket.git
 cd Gestion_ticket
-docker-compose up -d
+```
+
+Crea un archivo local `.env` junto a `docker-compose.yml` y rellena las dos contraseñas:
+
+```dotenv
+MYSQL_ROOT_PASSWORD=
+MYSQL_PASSWORD=
+```
+
+GLPI utiliza `MYSQL_PASSWORD` por defecto. Si ya tienes un volumen de MySQL, configura en `.env` las contraseñas vigentes de esa base de datos. Para cambiarlas en una instalación existente, actualízalas primero en MySQL y después en `.env`.
+
+```bash
+docker compose up -d
 ```
 
 ### 2. Configuración del Servidor GLPI
@@ -63,7 +75,7 @@ Para que n8n pueda comunicarse con tu mesa de ayuda, debes habilitar la API REST
 2. Dirígete a **Configuración > General > API**.
 3. Habilita la opción **API Rest (Legacy)**.
 4. Genera un **App-Token** y un **API Token** para el usuario de la IA.
-5. Mete el **app token** en los campos requeridos (Todas las peticiones a GLPI) y el api token del usuario solamente en el nodo de **obtener session token usuario IA**
+5. Guarda ambos tokens en las credenciales de n8n descritas en el apartado 5.
 ### 3. Configuración de Red (Ngrok)
 6. Tambien en GLPI deberas crear webhook para 3 casos, creación de ticket, seguimiento de ticket y modificación de ticket.
 Dado que GLPI no permite que un webhook apunte directamente a `localhost`, utiliza Ngrok para exponer el puerto de n8n:
@@ -83,15 +95,23 @@ ngrok http 5678
 ### 5. Configuración del Workflow en n8n
 1. Accede a tu panel de n8n (vía localhost o Ngrok).
 2. Importa el archivo `Ticket_automaticos_workflow.json` proporcionado en este repositorio.
-3. Configura tus **Credenciales** (GLPI API, Pinecone API y Gmail SMTP) desde el menú lateral izquierdo de n8n para mayor seguridad.
-4. En el primer nodo del flujo llamado **"Variables globales"**, ajusta los siguientes parámetros:
+3. Crea y selecciona las siguientes credenciales en los nodos HTTP correspondientes:
+
+   | Credencial | Tipo | Contenido |
+   | :--- | :--- | :--- |
+   | `GLPI - App-Token` | Header Auth | Cabecera `App-Token` con el token de aplicación de GLPI. |
+   | `GLPI - iniciar sesión` | Custom Auth | Cabeceras `App-Token` y `Authorization`. En `Authorization`, usa `user_token ` seguido del token de usuario de GLPI. |
+   | `Pinecone - Api-Key` | Header Auth | Cabecera `Api-Key` con tu clave de Pinecone. |
+
+   En Custom Auth, introduce las dos cabeceras dentro de un objeto `headers`, por ejemplo `{"headers":{"App-Token":"TU_APP_TOKEN","Authorization":"user_token TU_TOKEN_DE_USUARIO"}}`. Selecciona también tus credenciales en los nodos de Gmail y Google Sheets.
+
+4. En el nodo **Variables globales**, ajusta los siguientes parámetros:
 
 | Variable | Descripción |
 | :--- | :--- |
 | `urlAiServer` | URL de Ngrok o IP local donde escucha el Webhook. |
 | `modeloIA` | Identificador del modelo de lenguaje en LM Studio (ej. `qwen/qwen2.5-vl-7b`). |
 | `modeloEmbeding` | Identificador del modelo de embeddings en LM Studio. |
-| `pinecodeApi` | Llave de acceso a la base de datos de Pinecone (si no usas el gestor nativo). |
 | `correoTecnico` | Dirección de email del técnico para casos escalados. |
 | `idUserIA` | ID numérico del usuario/bot en la base de datos de GLPI. |
 
