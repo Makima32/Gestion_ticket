@@ -499,7 +499,7 @@
     },
     {
       "parameters": {
-        "sendTo": "=tecnico@ejemplo.com",
+        "sendTo": "={{ $('Variables globales').first().json.correoTecnico }}",
         "subject": "=El usuario {{ $('Obtener Categoria, historial, motivo y usuario').item.json.usuario }} necesita hablar con un tecnico de {{ $('Convertir respuesta a Json').item.json.categoria_name }}",
         "message": "={{ $json.cuerpo }}",
         "options": {
@@ -524,7 +524,7 @@
     },
     {
       "parameters": {
-        "sendTo": "=tecnico@ejemplo.com",
+        "sendTo": "={{ $('Variables globales').first().json.correoTecnico }}",
         "subject": "El usuario {{ $('Obtener Categoria, historial, motivo y usuario').item.json.usuario }} necesita hablar con un tecnico de {{ $('Convertir respuesta a Json').item.json.categoria_name }}",
         "message": "{{ $json.cuerpo }}",
         "options": {
@@ -549,7 +549,7 @@
     },
     {
       "parameters": {
-        "sendTo": "=tecnico@ejemplo.com",
+        "sendTo": "={{ $('Variables globales').first().json.correoTecnico }}",
         "subject": "El usuario {{ $('Obtener Categoria, historial, motivo y usuario').item.json.usuario }} necesita hablar con un tecnico de {{ $('Convertir respuesta a Json').item.json.categoria_name }}",
         "message": "{{ $json.cuerpo }}",
         "options": {
@@ -794,7 +794,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://TU_DOMINIO.ngrok-free.dev/v1/chat/completions",
+        "url": "={{ $('Variables globales').first().json.urlAiServer }}/v1/chat/completions",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={\n   \"model\": {{ $('Variables globales').item.json.modeloIA.toJsonString() }} ,\n\"messages\": [\n\n    {\n      \"role\": \"system\",\n      \"content\": {{ JSON.stringify(\n        \"Eres un ingeniero de nivel 2. Tu objetivo es ahorrarle tiempo al técnico de campo.\\n\\n\" +\n        \"ESTRUCTURA DEL INFORME (JSON estricto):\\n\" +\n        \"{\\n\" +\n        \"  \\\"asunto\\\": \\\"INFORME TÉCNICO: \" + ($('Extract from File').first().json.data?.item?.user?.name || \"Usuario\") + \" - \" + ($('Extract from File').first().json.data?.parent_item?.category?.name || \"General\") + \"\\\",\\n\" +\n        \"  \\\"categoria_name\\\": \\\"\" + ($('Extract from File').first().json.data?.parent_item?.category?.name || \"General\") + \"\\\",\\n\" +\n        \"  \\\"cuerpoCorreo\\\": \\\"HTML con: <h3>Resumen Crítico</h3><p>Qué pasa.</p><h3>Ya intentado</h3><ul><li>Acciones ya realizadas por el usuario.</li></ul><h3>Diagnóstico Técnico</h3><p>Basado en los síntomas.</p><h3>Siguientes Pasos</h3><p>Nuevas pruebas para el técnico.</p>\\\"\\n\" +\n        \"}\\n\\n\" +\n        \"REGLAS:\\n\" +\n        \"- SECCIÓN YA INTENTADO: Es vital. Si el usuario dice 'ya lo hice', va aquí.\\n\" +\n        \"- SIGUIENTES PASOS: Solo cosas nuevas. No pidas reiniciar si ya se reinició.\\n\" +\n        \"- Formato: Solo JSON válido.\"\n      ) }}\n    },\n    {\n      \"role\": \"user\",\n      \"content\": {{ JSON.stringify(\n        \"HISTORIAL COMPLETO:\\n\" + \n         $('Obtener Categoria, historial, motivo y usuario').item.json.historial+ \n        \"\\n\\nÚLTIMA ENTRADA:\\n\" + \n        String($('Extract from File').first().json.data?.item?.content || \"\").replace(/<[^>]*>/g, \"\").trim() +\n        \"\\n\\nGenera el informe para el técnico evitando redundancias.\"\n      ) }}\n    }\n  ],\n  \"temperature\": 0.3\n}",
@@ -824,7 +824,7 @@
     },
     {
       "parameters": {
-        "sendTo": "=tecnico@ejemplo.com",
+        "sendTo": "={{ $('Variables globales').first().json.correoTecnico }}",
         "subject": "=El usuario {{ $('Obtener Categoria, historial, motivo y usuario').item.json.usuario }} necesita hablar con un tecnico de {{ $('Convertir respuesta a Json').item.json.categoria_name }}",
         "message": "={{ $json.cuerpo }}",
         "options": {
@@ -961,7 +961,7 @@
     },
     {
       "parameters": {
-        "sendTo": "=tecnico@ejemplo.com",
+        "sendTo": "={{ $('Variables globales').first().json.correoTecnico }}",
         "subject": "Error formateo de respuesta ",
         "message": "<!DOCTYPE html> <html> <head> <style>   .container { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333; line-height: 1.6; max-width: 600px; margin: 0 auto; border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden; }   .header { background-color: #d9534f; color: white; padding: 20px; text-align: center; }   .content { padding: 20px; }   .ticket-info { background-color: #f8f9fa; border-left: 5px solid #d9534f; padding: 15px; margin: 20px 0; }   .message-box { background-color: #fff3cd; border: 1px solid #ffeeba; padding: 15px; border-radius: 5px; font-style: italic; }   .footer { background-color: #f1f1f1; color: #777; padding: 10px; text-align: center; font-size: 12px; }   .badge { display: inline-block; padding: 3px 10px; border-radius: 12px; background-color: #eee; font-weight: bold; font-size: 13px; } </style> </head> <body>   <div class=\"container\">     <div class=\"header\">       <h2 style=\"margin:0;\">⚠️ Error Crítico de Parsing (IA)</h2>     </div>          <div class=\"content\">       <p>Hola,</p>       <p>Se ha detectado que la Inteligencia Artificial <strong>no devolvió un formato JSON válido</strong>, lo que bloqueó el procesamiento automático del ticket.</p>              <div class=\"ticket-info\">         <strong>ID del Ticket:</strong> <span class=\"badge\">#{{ $('Extract from File').item.json.data.item.id }}</span><br>         <strong>Usuario:</strong> {{ $('Extract from File').item.json.data.item.user.name }}<br>         <strong>Estado:</strong> Error de Ejecución       </div>        <p><strong>Último mensaje del usuario que provocó el fallo:</strong></p>       <div class=\"message-box\">         \"{{ $('Convertir respuesta a Json').item.json.ultimo_mensaje_usuario }}\"       </div>        <p><strong>Acción requerida:</strong></p>       <ul>         <li>Verificar si el mensaje del usuario causó una alucinación en la IA.</li>         <li>Revisar el <em>System Prompt</em> para reforzar la salida JSON.</li>         <li>Contactar con el desarrollador si el error persiste en mensajes cortos.</li>       </ul>     </div>          <div class=\"footer\">       Este es un mensaje automático generado por n8n - Irish IT Company     </div>   </div> </body> </html>",
         "options": {
@@ -1310,7 +1310,7 @@
     },
     {
       "parameters": {
-        "sendTo": "=tecnico@ejemplo.com",
+        "sendTo": "={{ $('Variables globales').first().json.correoTecnico }}",
         "subject": "Error formateo Guardado a vectores",
         "message": "Hubo un error a la hora de parsear los datos a json para guardar los resultados de un ticket cerrado en la DB vectorial",
         "options": {
@@ -1364,7 +1364,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://TU_INDICE.svc.TU_REGION.pinecone.io/vectors/upsert",
+        "url": "={{ $('Variables globales').first().json.urlPinecone }}/vectors/upsert",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
@@ -1413,7 +1413,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://TU_INDICE.svc.TU_REGION.pinecone.io/query",
+        "url": "={{ $('Variables globales').first().json.urlPinecone }}/query",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={\n  \"vector\": [ {{ $('Vectorizar datos1').item.json.data[0].embedding.join(',') }}],\n  \"topK\": 5,\n  \"includeMetadata\": true,\n  \"includeValues\": false\n}",
@@ -1438,7 +1438,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "=https://TU_DOMINIO.ngrok-free.dev/v1/chat/completions",
+        "url": "={{ $('Variables globales').first().json.urlAiServer }}/v1/chat/completions",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={\n\n    \"model\": {{ $('Variables globales').item.json.modeloIA.toJsonString() }} ,\n\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": {{ JSON.stringify(\n        \"Eres un ingeniero experto en soporte técnico Nivel 3 y gestión del conocimiento. Tu objetivo es redactar un resumen técnico, no te inventes nada si tienes que dejar campos vacios dejalos, y si no tienes apenas informacion del caso no te inventes nada y dejalo en 1 linea simple explicando el problema, sin inventarte pruebas que no hayan ocurrido o arreglos que no hayan pasado.\\n\\n\" +\n        \"REGLAS DE REDACCIÓN (ESTRICTAS):\\n\" +\n        \"- Escribe UN SOLO PÁRRAFO narrativo y denso.\\n\" +\n        \"- PROHIBIDO usar etiquetas, títulos o viñetas (nada de 'Problema:', 'Solución:', etc.).\\n\" +\n        - +\n        \"- Usa terminología técnica abundante (BSOD, drivers, latencia, logs, etc.).\\n\" +\n        \"- SALIDA: Responde ÚNICA Y EXCLUSIVAMENTE con el texto del resumen. No uses JSON, ni comillas extra, ni introducciones.\"\n      ) }}\n    },\n    {\n      \"role\": \"user\",\n      \"content\": {{ JSON.stringify(\n        \"DATOS DEL TICKET ACTUAL:\\n\" +\n        \"Categoría: \" + ($('Extract from File').first().json.data?.parent_item?.category?.name || \"General\") + \"\\n\" +\n        \"Motivo: \" + ($('Extract from File').first().json.data?.parent_item?.name || \"No indicado\") + \"\\n\\n\" +\n        \"HISTORIAL COMPLETO:\\n\" + $('Obtener Categoria, historial, motivo y usuario').item.json.historial\n         + \"\\n\\n\" +\n        \"Redacta el resumen técnico siguiendo las reglas de Nivel 3, si falta informacion simplemente no la pongas es decir si el historial solo dice que el ordenador no le funciona, solo redacta que el ordenador no le funciona y deja los campos necesario vacio, no te inventes nada  .\"\n      ) }}\n    }\n  ],\n  \"temperature\": 0.2\n}",
@@ -1457,7 +1457,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "=https://TU_DOMINIO.ngrok-free.dev/v1/embeddings",
+        "url": "={{ $('Variables globales').first().json.urlAiServer }}/v1/embeddings",
         "sendBody": true,
         "bodyParameters": {
           "parameters": [
@@ -1628,16 +1628,14 @@
         "documentId": {
           "__rl": true,
           "value": "TU_ID_DE_GOOGLE_SHEET",
-          "mode": "list",
-          "cachedResultName": "Opiniones_clientes",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/TU_ID_DE_GOOGLE_SHEET/edit?usp=drivesdk"
+          "mode": "id",
+          "cachedResultName": "Opiniones_clientes"
         },
         "sheetName": {
           "__rl": true,
           "value": "gid=0",
           "mode": "list",
-          "cachedResultName": "Sheet1",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/TU_ID_DE_GOOGLE_SHEET/edit#gid=0"
+          "cachedResultName": "Sheet1"
         },
         "options": {}
       },
@@ -1706,16 +1704,14 @@
         "documentId": {
           "__rl": true,
           "value": "TU_ID_DE_GOOGLE_SHEET",
-          "mode": "list",
-          "cachedResultName": "Opiniones_clientes",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/TU_ID_DE_GOOGLE_SHEET/edit?usp=drivesdk"
+          "mode": "id",
+          "cachedResultName": "Opiniones_clientes"
         },
         "sheetName": {
           "__rl": true,
           "value": "gid=0",
           "mode": "list",
-          "cachedResultName": "Sheet1",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/TU_ID_DE_GOOGLE_SHEET/edit#gid=0"
+          "cachedResultName": "Sheet1"
         },
         "columns": {
           "mappingMode": "defineBelow",
@@ -1920,7 +1916,7 @@
     },
     {
       "parameters": {
-        "jsCode": "\nreturn {\n  urlAiServer: \"https://TU_DOMINIO.ngrok-free.dev\" ,\n  modeloIA: \"qwen/qwen2.5-vl-7b\",\n  \n  modeloEmbeding: \"text-embedding-nomic-embed-text-v1.5\" ,\n  sePusoEnContactoATecnicoText: \"He puesto el caso para que lo revise un tecnico, porfavor sea paciente y cuando pueda uno de nuestros tecnicos se pondran en contacto con usted\",\n\n\n  idUserIA: 8,\n\n\n\n  //Adicional para calcular rendimiento/velocidad entre diferentes ias \n  MomentoInicio: $now.toMillis()\n  \n};"
+        "jsCode": "\nreturn {\n  urlAiServer: \"http://host.docker.internal:1234\" ,\n  urlPinecone: \"https://TU_INDICE.svc.TU_REGION.pinecone.io\",\n  correoTecnico: \"tecnico@ejemplo.com\",\n  modeloIA: \"qwen/qwen2.5-vl-7b\",\n  \n  modeloEmbeding: \"text-embedding-nomic-embed-text-v1.5\" ,\n  sePusoEnContactoATecnicoText: \"He puesto el caso para que lo revise un tecnico, porfavor sea paciente y cuando pueda uno de nuestros tecnicos se pondran en contacto con usted\",\n\n\n  idUserIA: 8,\n\n\n\n  //Adicional para calcular rendimiento/velocidad entre diferentes ias \n  MomentoInicio: $now.toMillis()\n  \n};"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -1950,16 +1946,14 @@
         "documentId": {
           "__rl": true,
           "value": "TU_ID_DE_GOOGLE_SHEET",
-          "mode": "list",
-          "cachedResultName": "Prueba de rendimiento",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/TU_ID_DE_GOOGLE_SHEET/edit?usp=drivesdk"
+          "mode": "id",
+          "cachedResultName": "Prueba de rendimiento"
         },
         "sheetName": {
           "__rl": true,
           "value": "gid=0",
           "mode": "list",
-          "cachedResultName": "Sheet1",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/TU_ID_DE_GOOGLE_SHEET/edit#gid=0"
+          "cachedResultName": "Sheet1"
         },
         "columns": {
           "mappingMode": "defineBelow",

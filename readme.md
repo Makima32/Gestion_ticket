@@ -109,10 +109,13 @@ ngrok http 5678
 
 | Variable | Descripción |
 | :--- | :--- |
-| `urlAiServer` | URL de Ngrok o IP local donde escucha el Webhook. |
+| `urlAiServer` | URL del servidor de LM Studio (por defecto `http://host.docker.internal:1234`; usa tu URL de Ngrok si está en otra máquina). |
+| `urlPinecone` | Host de tu índice de Pinecone (lo ves en el panel del índice). |
 | `modeloIA` | Identificador del modelo de lenguaje en LM Studio (ej. `qwen/qwen2.5-vl-7b`). |
 | `modeloEmbeding` | Identificador del modelo de embeddings en LM Studio. |
 | `correoTecnico` | Dirección de email del técnico para casos escalados. |
+
+5. En los nodos de Google Sheets (**Obtener id**, **Guardar feedback** y **Append row in sheet**), sustituye `TU_ID_DE_GOOGLE_SHEET` por el ID de tu hoja o selecciónala de la lista.
 | `idUserIA` | ID numérico del usuario/bot en la base de datos de GLPI. |
 
 ---
